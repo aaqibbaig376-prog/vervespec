@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Brand palette sampled directly from the VerveSpec VS logo */
+  --color-obsidian: #101318;
+  --color-void: #0a0c10;
+  --color-surface: #151922;
+  --color-surface-elevated: #1a1f2b;
+  --color-vs-coral: #fc6b5a;
+  --color-vs-rose: #ec6665;
+  --color-vs-amber: #f77a5a;
+  --color-vs-gold: #ebd290;
+  --color-vs-mint: #5bcfc4;
+  --color-vs-sky: #49a7dd;
+  --color-vs-violet: #8f40e7;
+  --color-vs-purple: #8849e2;
+}
+
+:root {
+  color-scheme: dark;
+  background-color: #101318;
+  color: #f4f6fb;
+}
+
+html,
+body {
+  background-color: #101318;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Signature VS Prism Gradient utilities */
+.vs-gradient-text {
+  background: linear-gradient(
+    110deg,
+    #fc6b5a 0%,
+    #f5a462 24%,
+    #ebd290 42%,
+    #5bcfc4 64%,
+    #49a7dd 82%,
+    #8f40e7 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.vs-gradient-bg {
+  background: linear-gradient(
+    120deg,
+    #fc6b5a 0%,
+    #f5a462 28%,
+    #5bcfc4 62%,
+    #49a7dd 82%,
+    #8f40e7 100%
+  );
+}
+
+.vs-gradient-border {
+  position: relative;
+}
+
+.vs-gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    130deg,
+    rgba(252, 107, 90, 0.55),
+    rgba(235, 210, 144, 0.35),
+    rgba(91, 207, 196, 0.5),
+    rgba(143, 64, 231, 0.55)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Subtle architectural grid background */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Subtle film grain overlay for depth */
+.bg-noise {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Smooth animated gradient drift */
+@keyframes prismDrift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-prism {
+  background-size: 220% 220%;
+  animation: prismDrift 9s ease-in-out infinite;
+}
+
+/* Seamless marquee loop */
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Slow ambient orbit */
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slowSpin 38s linear infinite;
+}
+
+.animate-slow-spin-reverse {
+  animation: slowSpin 52s linear infinite reverse;
+}
+
+/* Custom scrollbar matching dark obsidian theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0c10;
+}
+::-webkit-scrollbar-thumb {
+  background: #262c3a;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a4459;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-prism,
+  .animate-marquee,
+  .animate-slow-spin,
+  .animate-slow-spin-reverse {
+    animation: none;
+  }
+}
